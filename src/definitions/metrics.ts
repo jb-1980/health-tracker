@@ -1,8 +1,9 @@
 export enum MetricName {
   BLOOD_PRESSURE = "BLOOD_PRESSURE",
-  WEIGHT = "WEIGHT",
-  HEART_RATE = "HEART_RATE",
+  BLOOD_SUGAR = "BLOOD_SUGAR",
   CHOLESTEROL = "CHOLESTEROL",
+  HEART_RATE = "HEART_RATE",
+  WEIGHT = "WEIGHT",
 }
 
 export type BloodPressure = {
@@ -23,6 +24,13 @@ export type HeartRate = {
   value: number
 }
 
+export type BloodSugar = {
+  name: MetricName.BLOOD_SUGAR
+  value: {
+    glucose: number
+  }
+}
+
 export type Cholesterol = {
   name: MetricName.CHOLESTEROL
   value: {
@@ -34,7 +42,12 @@ export type Cholesterol = {
   }
 }
 
-export type Metric = BloodPressure | Weight | HeartRate | Cholesterol
+export type Metric =
+  | BloodPressure
+  | Weight
+  | HeartRate
+  | Cholesterol
+  | BloodSugar
 
 export type MetricDTO<T extends MetricName> = {
   id: string

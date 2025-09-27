@@ -31,7 +31,7 @@ export async function createSession(
     const cookieStore = await cookies()
     cookieStore.set("session", session, {
       httpOnly: true,
-      secure: true,
+      secure: process.env.NODE_ENV === "production",
       expires: expiresAt,
       sameSite: "lax",
       path: "/",

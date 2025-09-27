@@ -1,13 +1,14 @@
 "use client"
 import { AspectRatioBox } from "@/components/AspectRatioBox"
 import { MetricDTO, MetricName } from "@/definitions/metrics"
+import { dateValueFormatter } from "@/lib/dates"
 import { LineChart } from "@mui/x-charts/LineChart"
 
 export const CholesterolChart = (props: {
   data: MetricDTO<MetricName.CHOLESTEROL>[]
 }) => {
   const data = props.data.map((d) => ({
-    date: d.date,
+    date: new Date(d.date),
     total: d.value.total,
     hdl: d.value.hdl,
     ldl: d.value.ldl,
@@ -15,10 +16,7 @@ export const CholesterolChart = (props: {
   return (
     <AspectRatioBox ratio={16 / 9}>
       <LineChart
-        dataset={data.map((d) => ({
-          ...d,
-          date: new Date(d.date),
-        }))}
+        dataset={data.sort((a, b) => a.date.getTime() - b.date.getTime())}
         series={[
           { dataKey: "total", label: "Total Cholesterol" },
           { dataKey: "hdl", label: "HDL" },
@@ -28,7 +26,7 @@ export const CholesterolChart = (props: {
           {
             dataKey: "date",
             scaleType: "time",
-            valueFormatter: (date) => date.toLocaleDateString(),
+            valueFormatter: dateValueFormatter,
           },
         ]}
       />

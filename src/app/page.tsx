@@ -30,6 +30,14 @@ export default async function Home() {
       >
         Blood Pressure
       </Button>
+      <Button
+        component={Link}
+        fullWidth
+        href="/blood-sugar"
+        variant="contained"
+      >
+        Blood Sugar
+      </Button>
       <Button component={Link} fullWidth href="/heart-rate" variant="contained">
         Heart Rate
       </Button>
