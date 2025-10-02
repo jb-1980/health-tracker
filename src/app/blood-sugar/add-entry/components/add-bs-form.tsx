@@ -37,6 +37,20 @@ export const AddBSEntryForm = (props: { userId: string }) => {
           required
           name="glucose"
         />
+        <DateTimePicker
+          name="lastMeal"
+          label="Last Meal"
+          defaultValue={dayjs()}
+        />
+        <TextField
+          label="Notes"
+          placeholder="Notes"
+          variant="outlined"
+          fullWidth
+          multiline
+          rows={3}
+          name="notes"
+        />
 
         <div>
           <Button

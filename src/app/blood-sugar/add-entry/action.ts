@@ -11,6 +11,8 @@ export const addBS = async (
 ): Promise<AddBSState> => {
   const glucose = formData.get("glucose") as string
   const timestamp = formData.get("datetime") as string
+  const lastMeal = formData.get("lastMeal") as string
+  const notes = formData.get("notes") as string
 
   const createResult = await createMetric({
     name: MetricName.BLOOD_SUGAR,
@@ -18,6 +20,8 @@ export const addBS = async (
     timestamp: new Date(timestamp),
     value: {
       glucose: Number(glucose),
+      lastMeal: new Date(lastMeal),
+      notes,
     },
   })
 

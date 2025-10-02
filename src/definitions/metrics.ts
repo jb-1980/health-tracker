@@ -28,6 +28,8 @@ export type BloodSugar = {
   name: MetricName.BLOOD_SUGAR
   value: {
     glucose: number
+    lastMeal: Date
+    notes: string
   }
 }
 
