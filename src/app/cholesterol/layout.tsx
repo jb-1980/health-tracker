@@ -1,5 +1,5 @@
 "use server"
-import { Stack } from "@mui/material"
+import { Button, ButtonGroup, Stack } from "@mui/material"
 import { CholesterolDataDisplay } from "./components/cholesterol-entry"
 import { CholesterolChart } from "./components/cholesterol-chart"
 import { CholesterolAddButton } from "./components/cholesterol-add-button"
@@ -8,6 +8,7 @@ import { verifySession } from "@/auth/verify-session"
 import { Navigate } from "@/components/navigate"
 import { isFailure } from "@/lib/result"
 import { MetricName } from "@/definitions/metrics"
+import { useState } from "react"
 
 export default async function Cholesterol({
   children,
@@ -32,12 +33,21 @@ export default async function Cholesterol({
     )
   }
 
+  const [timeRange, setTimeRange] = useState<"year" | "month" | "week">("year")
+
   const cholesterolMetrics = cholesterolMetricsResult.data
 
   return (
     <div>
       <Stack direction="column" justifyContent="center" style={{ gap: "2px" }}>
-        <CholesterolChart data={cholesterolMetrics} />
+        <Stack direction="row" spacing={1} padding={1}>
+          <ButtonGroup variant="contained" color="primary">
+            <Button onClick={() => setTimeRange("year")}>Year</Button>
+            <Button onClick={() => setTimeRange("month")}>Month</Button>
+            <Button onClick={() => setTimeRange("week")}>Week</Button>
+          </ButtonGroup>
+        </Stack>
+        <CholesterolChart data={cholesterolMetrics} timeRange={timeRange} />
         <CholesterolAddButton />
         <CholesterolDataDisplay data={cholesterolMetrics} />
       </Stack>
